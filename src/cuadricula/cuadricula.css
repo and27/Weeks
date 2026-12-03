@@ -1,0 +1,113 @@
+/* 52 columnas fluidas: el ancho de celda sale del contenedor, nunca al revés,
+   así que no puede haber desplazamiento horizontal (probado a 360 px). */
+.cuadricula-semanas {
+  --canal: 14px; /* columna de la edad */
+  --hueco: 1px;
+
+  display: grid;
+  gap: var(--hueco);
+  width: 100%;
+  max-width: 620px;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.cuadricula-fila {
+  display: grid;
+  grid-template-columns: var(--canal) repeat(52, minmax(0, 1fr));
+  gap: var(--hueco);
+  align-items: center;
+  animation: cuadricula-entrada 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--fila, 0) * 9ms);
+}
+
+/* Un respiro entre décadas para poder contar. */
+.cuadricula-fila:nth-child(10n + 1):not(:first-child) {
+  margin-top: 3px;
+}
+
+.cuadricula-edad {
+  font-size: 9px;
+  line-height: 1;
+  color: var(--texto-suave, #a4acb9);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  padding-right: 2px;
+  /* El número no debe estirar la fila. */
+  height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.celda {
+  display: block;
+  aspect-ratio: 1;
+  min-width: 0;
+  border-radius: 1px;
+  transition: background-color 180ms ease;
+}
+
+.celda-vivida {
+  background-color: var(--c-vivida);
+}
+.celda-sueno {
+  background-color: var(--c-sueno);
+}
+.celda-trabajo {
+  background-color: var(--c-trabajo);
+}
+.celda-trafico {
+  background-color: var(--c-trafico);
+}
+.celda-celular {
+  background-color: var(--c-celular);
+}
+.celda-libre {
+  background-color: var(--c-libre);
+}
+.celda-vacia {
+  background-color: var(--borde, #2c323c);
+  opacity: 0.6;
+}
+
+@keyframes cuadricula-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .cuadricula-semanas {
+    --canal: 20px;
+    --hueco: 2px;
+  }
+
+  .cuadricula-fila:nth-child(10n + 1):not(:first-child) {
+    margin-top: 5px;
+  }
+
+  .cuadricula-edad {
+    font-size: 10px;
+    padding-right: 4px;
+  }
+
+  .celda {
+    border-radius: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cuadricula-fila {
+    animation: none;
+  }
+
+  .celda {
+    transition: none;
+  }
+}
