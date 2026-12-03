@@ -37,7 +37,7 @@ describe('Entorno de los criterios', () => {
 
 describe('Criterio: "La semana 0 empieza el día 1 del mes de nacimiento, hora local"', () => {
   const casos: Nacimiento[] = [
-    { anio: 1990, mes: 1 },
+    { anio: 1991, mes: 1 },
     { anio: 1996, mes: 2 },
     { anio: 2000, mes: 12 },
     { anio: 2026, mes: 12 },
@@ -56,6 +56,21 @@ describe('Criterio: "La semana 0 empieza el día 1 del mes de nacimiento, hora l
   it('en America/Lima la semana 0 es 05:00 UTC del día 1', () => {
     const inicio = motor.fechaDeSemana({ anio: 1990, mes: 6 }, 0);
     expect(inicio.toISOString()).toBe('1990-06-01T05:00:00.000Z');
+  });
+
+  it('nacido en 1/1990 (Perú adelantó el reloj a las 00:00 del 1 de enero): semana 0 = primer instante del día 1', () => {
+    // Las 00:00 locales del 1/1/1990 no existen: tras las 23:59:59 del 31/12/1989 (UTC-5)
+    // viene la 01:00 del 1/1/1990 (UTC-4). El día 1 empieza en ese instante.
+    const inicio = motor.fechaDeSemana({ anio: 1990, mes: 1 }, 0);
+    expect(inicio.toISOString()).toBe('1990-01-01T05:00:00.000Z');
+    expect(inicio.getFullYear()).toBe(1990);
+    expect(inicio.getMonth()).toBe(0);
+    expect(inicio.getDate()).toBe(1);
+    expect(inicio.getHours()).toBe(1);
+    expect(inicio.getMinutes()).toBe(0);
+    const instanteAnterior = new Date(inicio.getTime() - 1);
+    expect(instanteAnterior.getFullYear()).toBe(1989);
+    expect(instanteAnterior.getDate()).toBe(31);
   });
 
   it('regla 3: la semana i empieza en el aniversario floor(i/52) más (i%52)×7 días', () => {
