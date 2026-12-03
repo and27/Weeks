@@ -25,6 +25,7 @@ Una vida son 90 años de 52 semanas: 4.680 celdas, una fila por año de edad.
 
 ## Criterios de aceptación (zona horaria America/Lima)
 - La semana 0 empieza el día 1 del mes de nacimiento, hora local.
+  Ejemplo: nacido en enero de 1990.
 - Nacido este mes: 0 semanas vividas. Nacido hace un año exacto: 52.
 - Vividas + actividades + libres = 4.680 siempre.
 - 24 horas en una actividad dejan 0 libres; 0 horas en todo deja todo libre.
