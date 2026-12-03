@@ -1,0 +1,192 @@
+.cuadricula__marco {
+  --vacia: rgb(255 255 255 / 0.06);
+  --hueco: 1px;
+  --edades: 1.5rem;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.cuadricula__marco h2 {
+  margin: 0;
+}
+
+/* Leyenda */
+.cuadricula__leyenda {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
+  gap: 6px 14px;
+  font-size: 0.85rem;
+}
+
+.cuadricula__leyenda li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cuadricula__leyenda strong {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.cuadricula__punto {
+  display: inline-block;
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 3px;
+  vertical-align: -0.05em;
+  margin-right: 4px;
+}
+
+.cuadricula__leyenda .cuadricula__punto {
+  margin-right: 0;
+}
+
+/* Cuerpo: edades al costado + 52 columnas */
+.cuadricula__cuerpo {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+.cuadricula__edades {
+  flex: none;
+  width: var(--edades);
+  display: grid;
+  grid-template-rows: repeat(90, 1fr);
+  row-gap: var(--hueco);
+  font-size: 0.65rem;
+  line-height: 1;
+  color: var(--texto-suave, #a4acb9);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.cuadricula__edades span {
+  /* El número queda alineado con el borde superior de su fila y puede desbordar hacia abajo. */
+  height: 0;
+  overflow: visible;
+}
+
+.cuadricula__celdas {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(52, minmax(0, 1fr));
+  gap: var(--hueco);
+  cursor: pointer;
+  border-radius: 2px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.celda {
+  aspect-ratio: 1;
+  min-width: 0;
+  border-radius: 1px;
+  background: var(--vacia);
+}
+
+.celda--vivida { background: var(--c-vivida); }
+.celda--sueno { background: var(--c-sueno); }
+.celda--trabajo { background: var(--c-trabajo); }
+.celda--trafico { background: var(--c-trafico); }
+.celda--celular { background: var(--c-celular); }
+.celda--libre { background: var(--c-libre); }
+
+.celda--hoy {
+  position: relative;
+  z-index: 1;
+  animation: cuadricula-pulso 1.6s ease-in-out infinite;
+}
+
+.celda--elegida {
+  position: relative;
+  z-index: 2;
+  outline: 2px solid #fff;
+  outline-offset: 0;
+}
+
+/* Entrada: las vividas se llenan semana a semana; el resto aparece al final */
+.cuadricula--entrando .celda--vivida {
+  animation: cuadricula-llenar 0.18s calc(var(--i) * var(--paso)) both;
+}
+
+.cuadricula--entrando .celda:not(.celda--vivida) {
+  animation: cuadricula-aparecer 0.5s var(--llenado) both;
+}
+
+.cuadricula--entrando .celda--hoy {
+  animation:
+    cuadricula-aparecer 0.5s var(--llenado) both,
+    cuadricula-pulso 1.6s calc(var(--llenado) + 0.5s) ease-in-out infinite;
+}
+
+@keyframes cuadricula-llenar {
+  from {
+    background-color: var(--vacia);
+    transform: scale(0.4);
+  }
+}
+
+@keyframes cuadricula-aparecer {
+  from {
+    background-color: var(--vacia);
+  }
+}
+
+@keyframes cuadricula-pulso {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px #fff;
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgb(255 255 255 / 0.35);
+    transform: scale(1.6);
+  }
+}
+
+.cuadricula__detalle {
+  min-height: 1.5em;
+  font-size: 0.9rem;
+  color: var(--texto-suave, #a4acb9);
+  text-align: center;
+}
+
+.cuadricula__detalle strong {
+  color: var(--texto, #f2f4f7);
+}
+
+@media (min-width: 520px) {
+  .cuadricula__marco {
+    --hueco: 2px;
+    --edades: 1.75rem;
+  }
+
+  .cuadricula__edades {
+    font-size: 0.72rem;
+  }
+
+  .celda {
+    border-radius: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cuadricula--entrando .celda,
+  .cuadricula--entrando .celda--vivida,
+  .cuadricula--entrando .celda--hoy,
+  .celda--hoy {
+    animation: none;
+  }
+
+  .celda--hoy {
+    box-shadow: 0 0 0 2px #fff;
+  }
+}
