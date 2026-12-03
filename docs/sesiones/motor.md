@@ -2,7 +2,7 @@
 
 ## Contexto
 Estamos completando "Tu vida en semanas", una app Vite + React + TypeScript que muestra una vida de 90 años como 4.680 semanas.
-Tú implementas el cálculo; otras sesiones hacen la cuadrícula, el simulador y las pruebas en paralelo.
+Tú implementas el cálculo; otras cinco sesiones hacen la cuadrícula, el simulador, las tarjetas, el botón de compartir y las pruebas en paralelo.
 
 ## Antes de empezar
 Lee `SPEC.md` y `src/types.ts`. No uses red ni credenciales.
@@ -26,6 +26,5 @@ No edites ningún otro archivo. En particular, `src/types.ts` y `src/util/fecha.
 
 Mantén el nombre y la forma de la exportación: `src/App.tsx` ya la importa. Verifica con `npm run build`.
 
-## Qué reportar al terminar
-- Un resumen de 5 líneas: qué hiciste, decisiones tomadas y cualquier duda sobre la especificación.
-- La lista de archivos tocados.
+## Al terminar
+Al terminar, haz commit en tu rama con solo tus archivos. No hagas push. Reporta: resumen de 5 líneas, archivos tocados y la hora en que terminaste.

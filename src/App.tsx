@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import { COLORES, ETIQUETAS, ORDEN_CELDAS } from './colores';
 import { Compartir } from './compartir/Compartir';
 import { Cuadricula } from './cuadricula/Cuadricula';
 import { motor } from './motor/motor';
@@ -54,9 +53,6 @@ function escribirHoras(horas: Horas): string {
   return `#${params.toString()}`;
 }
 
-const numero = new Intl.NumberFormat('es-PE');
-const fechaLarga = new Intl.DateTimeFormat('es-PE', { dateStyle: 'long' });
-
 export default function App() {
   const [hoy] = useState(() => new Date());
   const [nacimiento, setNacimiento] = useState<Nacimiento>({
@@ -77,12 +73,6 @@ export default function App() {
   const vividas = motor.semanasVividas(nacimiento, hoy);
   const reparto = motor.repartir(TOTAL_SEMANAS - vividas, horas);
   const celdas = motor.construirCeldas(vividas, reparto);
-  const semanaActual =
-    celdas.length > 0 && vividas < TOTAL_SEMANAS
-      ? motor.fechaDeSemana(nacimiento, vividas)
-      : null;
-
-  const contadores = { vivida: vividas, ...reparto };
 
   return (
     <main>
@@ -129,23 +119,11 @@ export default function App() {
         <Simulador horas={horas} onChange={setHoras} />
       </section>
 
-      <section className="contadores" aria-label="Semanas por tipo">
-        <ul>
-          {ORDEN_CELDAS.map((tipo) => (
-            <li key={tipo}>
-              <span className="muestra" style={{ background: COLORES[tipo] }} />
-              <span className="contador-etiqueta">{ETIQUETAS[tipo]}</span>
-              <strong>{numero.format(contadores[tipo])}</strong>
-            </li>
-          ))}
-        </ul>
-        {semanaActual && (
-          <p className="nota">Tu semana actual empezó el {fechaLarga.format(semanaActual)}.</p>
-        )}
-      </section>
-
       <section className="cuadricula">
-        <Cuadricula celdas={celdas} />
+        <Cuadricula
+          celdas={celdas}
+          fechaDeCelda={(indice) => motor.fechaDeSemana(nacimiento, indice)}
+        />
       </section>
 
       <Tarjetas libres={reparto.libre} />
