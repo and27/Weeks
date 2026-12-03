@@ -1,4 +1,4 @@
-# Tu vida en semanas
+# 4.680 semanas
 
 Una vida de 90 años vista como 4.680 semanas. Vite + React + TypeScript + Vitest, sin backend ni red.
 

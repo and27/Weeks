@@ -1,4 +1,4 @@
-# Tu vida en semanas — especificación
+# 4.680 semanas — especificación
 
 Una vida son 90 años de 52 semanas: 4.680 celdas, una fila por año de edad.
 

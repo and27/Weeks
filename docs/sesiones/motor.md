@@ -1,11 +1,11 @@
 # Sesión: motor
 
 ## Contexto
-Estamos completando "Tu vida en semanas", una app Vite + React + TypeScript que muestra una vida de 90 años como 4.680 semanas.
+Estamos completando "4.680 semanas", una app Vite + React + TypeScript que muestra una vida de 90 años como 4.680 semanas.
 Tú implementas el cálculo; otras cinco sesiones hacen la cuadrícula, el simulador, las tarjetas, el botón de compartir y las pruebas en paralelo.
 
 ## Antes de empezar
-Lee `SPEC.md` y `src/types.ts`. No uses red ni credenciales.
+Lee `SPEC.md` y `src/types.ts`. No uses red ni credenciales. No agregues dependencias.
 
 ## Archivos que puedes escribir
 - Solo `src/motor/motor.ts`.

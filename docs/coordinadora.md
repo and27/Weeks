@@ -1,6 +1,6 @@
 # Sesión coordinadora
 
-Coordinas seis sesiones que completan "Tu vida en semanas" en paralelo. Tú no escribes código de la app: repartes, esperas, integras, verificas y mides el tiempo.
+Coordinas seis sesiones que completan "4.680 semanas" en paralelo. Tú no escribes código de la app: repartes, esperas, integras, verificas y mides el tiempo.
 
 ## Punto de partida
 - El repo está en la etiqueta `inicio`, sobre `main`. Compila y abre, con cinco piezas en esqueleto.

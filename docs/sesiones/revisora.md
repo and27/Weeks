@@ -1,11 +1,11 @@
 # Sesión: revisora
 
 ## Contexto
-Estamos completando "Tu vida en semanas", una app Vite + React + TypeScript que muestra una vida de 90 años como 4.680 semanas.
+Estamos completando "4.680 semanas", una app Vite + React + TypeScript que muestra una vida de 90 años como 4.680 semanas.
 Tú escribes las pruebas de aceptación; otras cinco sesiones hacen el cálculo, la cuadrícula, el simulador, las tarjetas y el botón de compartir en paralelo.
 
 ## Antes de empezar
-Lee `SPEC.md` y `src/types.ts`. No uses red ni credenciales.
+Lee `SPEC.md` y `src/types.ts`. No uses red ni credenciales. No agregues dependencias.
 
 ## Archivos que puedes escribir
 - Solo dentro de `tests/` (archivos `*.test.ts` o `*.test.tsx`).
@@ -28,6 +28,10 @@ Además de los criterios, cubre casos límite de fechas:
 - Años bisiestos: nacidos en febrero y marzo de un año bisiesto, y "hoy" el 29 de febrero.
 - Cambio de año: nacidos en diciembre y en enero, con "hoy" a cada lado del 31 de diciembre.
 - Nacidos hace 90 años o más: las semanas vividas nunca pasan de 4.680 y no quedan celdas libres ni de actividades.
+
+Y una prueba de que la suma de horas nunca supera 24: recorre muchas combinaciones de horas y comprueba que `motor.repartir` acepta todas las que suman 24 o menos y rechaza todas las que suman más.
+
+Solo con Vitest: no agregues Testing Library ni ninguna otra dependencia.
 
 Ejecuta `npm test`. Si el motor aún no está implementado en tu rama, las pruebas fallarán; es lo esperado. En tu reporte indica cuáles fallan y con qué valores (esperado y recibido).
 

@@ -5,7 +5,22 @@ import { motor } from './motor/motor';
 import { Simulador } from './simulador/Simulador';
 import { Tarjetas } from './tarjetas/Tarjetas';
 import { TOTAL_SEMANAS } from './types';
-import type { Actividad, Horas, Nacimiento } from './types';
+import type { Actividad, Celda, Horas, Nacimiento, Reparto } from './types';
+
+// Contrato de Tarjetas y Compartir: App los llama con estas props y con ninguna otra.
+export type PropsTarjetas = {
+  /** Semanas libres que quedan: `reparto.libre`. */
+  libres: Reparto['libre'];
+};
+
+export type PropsCompartir = {
+  /** Las 4.680 celdas, en el mismo orden que la cuadrícula. */
+  celdas: Celda[];
+  /** Semanas vividas. */
+  vividas: number;
+  /** Semanas libres que quedan: `reparto.libre`. */
+  libres: Reparto['libre'];
+};
 
 const MESES = [
   'Enero',
@@ -77,7 +92,7 @@ export default function App() {
   return (
     <main>
       <header>
-        <h1>Tu vida en semanas</h1>
+        <h1>4.680 semanas</h1>
         <p>90 años de 52 semanas: 4.680 celdas. Mira en qué se van y cuántas quedan para ti.</p>
       </header>
 
@@ -128,7 +143,7 @@ export default function App() {
 
       <Tarjetas libres={reparto.libre} />
 
-      <Compartir celdas={celdas} />
+      <Compartir celdas={celdas} vividas={vividas} libres={reparto.libre} />
     </main>
   );
 }
