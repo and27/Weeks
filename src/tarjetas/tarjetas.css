@@ -1,0 +1,50 @@
+.tarjetas-resumen {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+
+.tarjetas-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 720px) {
+  .tarjetas-lista {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-top: 3px solid var(--color-libre, var(--acento));
+  border-radius: 10px;
+}
+
+.tarjeta-numero {
+  font-size: clamp(1.6rem, 5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-libre, var(--acento));
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.tarjeta-texto {
+  font-weight: 600;
+}
+
+.tarjeta-detalle {
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+}
