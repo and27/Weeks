@@ -1,0 +1,115 @@
+.sim {
+  display: grid;
+  gap: 16px;
+}
+
+.sim-restantes {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  color: var(--texto-suave);
+}
+
+.sim-restantes strong {
+  color: var(--acento);
+  font-size: 1.25rem;
+}
+
+.sim-restantes--cero strong {
+  color: #c9566b;
+}
+
+.sim-preajustes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sim-boton {
+  padding: 10px 6px;
+  background: var(--fondo);
+  border-color: var(--borde);
+  color: var(--texto);
+  font-weight: 500;
+}
+
+.sim-restablecer {
+  justify-self: start;
+}
+
+.sim-fila {
+  display: grid;
+  gap: 2px;
+}
+
+.sim-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sim-cabecera label {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--texto);
+}
+
+.sim-cabecera output {
+  font-variant-numeric: tabular-nums;
+  color: var(--sim-color);
+  font-weight: 600;
+}
+
+/* Deslizador táctil: zona de toque de 44 px y pulgar de 28 px. */
+.sim input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.sim input[type='range']::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--borde);
+}
+
+.sim input[type='range']::-moz-range-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--borde);
+}
+
+.sim input[type='range']::-moz-range-progress {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--sim-color);
+}
+
+.sim input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: var(--sim-color);
+  border: 3px solid var(--texto);
+}
+
+.sim input[type='range']::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--sim-color);
+  border: 3px solid var(--texto);
+}
