@@ -21,7 +21,7 @@ No edites ningún otro archivo. En particular, `src/types.ts` y `src/util/fecha.
 `src/motor/motor.ts` exportando `motor: Motor` con las cuatro funciones implementadas según las reglas de `SPEC.md`:
 - `semanasVividas(n, hoy)`: regla 2.
 - `fechaDeSemana(n, indice)`: regla 3.
-- `repartir(restantes, horas)`: regla 4. Si la suma de horas supera 24, lanza `RangeError`.
+- `repartir(restantes, horas)`: regla 4. Si la suma de horas supera 24, `motor.repartir` lanza `RangeError`.
 - `construirCeldas(vividas, r)`: 4.680 celdas en este orden: vividas, sueño, trabajo, tráfico, celular, libres.
 
 Mantén el nombre y la forma de la exportación: `src/App.tsx` ya la importa. Verifica con `npm run build`.

@@ -28,5 +28,5 @@ Una vida son 90 años de 52 semanas: 4.680 celdas, una fila por año de edad.
 - Nacido este mes: 0 semanas vividas. Nacido hace un año exacto: 52.
 - Vividas + actividades + libres = 4.680 siempre.
 - 24 horas en una actividad dejan 0 libres; 0 horas en todo deja todo libre.
-- Una suma mayor a 24 horas se rechaza.
+- Una suma mayor a 24 horas se rechaza. Si la suma de horas supera 24, `motor.repartir` lanza `RangeError`.
 - La cuadrícula se ve completa, sin desplazamiento horizontal, a 360 px.

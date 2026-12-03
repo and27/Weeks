@@ -20,7 +20,7 @@ No edites ningún otro archivo. No leas `src/motor/` ni `src/util/`: las pruebas
 ## Qué entregas
 Pruebas con Vitest que cubran cada criterio de aceptación de `SPEC.md`, una por criterio como mínimo, con nombres que citen el criterio:
 - Usa solo la interfaz pública `Motor`.
-- "Una suma mayor a 24 horas se rechaza" significa que `motor.repartir` lanza `RangeError`.
+- Si la suma de horas supera 24, `motor.repartir` lanza `RangeError`.
 - El criterio de los 360 px no se puede medir en jsdom: déjalo como `it.todo` de verificación manual.
 - No ajustes una prueba para que pase: si falla, se reporta.
 
