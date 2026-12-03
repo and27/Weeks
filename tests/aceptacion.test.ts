@@ -41,8 +41,11 @@ describe('Criterio: "La semana 0 empieza el día 1 del mes de nacimiento, hora l
       expect(f.getFullYear()).toBe(n.anio)
       expect(f.getMonth()).toBe(n.mes - 1)
       expect(f.getDate()).toBe(1)
-      expect(f.getHours()).toBe(0)
-      expect(f.getMinutes()).toBe(0)
+      // Medianoche local o, si no existe (Lima pasó a horario de verano a las
+      // 00:00 del 1/1/1990), la primera hora válida del día: un milisegundo
+      // antes ya es el día anterior.
+      const antes = new Date(f.getTime() - 1)
+      expect(antes.getDate()).not.toBe(1)
       expect(f.getTime()).toBe(new Date(n.anio, n.mes - 1, 1).getTime())
     })
   }
