@@ -1,0 +1,151 @@
+.sim {
+  display: grid;
+  gap: 16px;
+}
+
+.sim-restantes {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.sim-restantes strong {
+  color: var(--acento);
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-preajustes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sim-boton-secundario {
+  padding: 10px 8px;
+  background: transparent;
+  border-color: var(--borde);
+  color: var(--texto);
+  font-weight: 500;
+}
+
+.sim-boton-secundario:hover {
+  border-color: var(--acento);
+  filter: none;
+}
+
+.sim-restablecer {
+  justify-self: start;
+  padding-inline: 18px;
+}
+
+.sim-deslizadores {
+  display: grid;
+  gap: 14px;
+}
+
+.sim-recupero {
+  padding-top: 14px;
+  border-top: 1px solid var(--borde);
+}
+
+.sim-fila {
+  display: grid;
+  gap: 2px;
+}
+
+.sim-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.sim-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: var(--texto);
+}
+
+.sim-punto {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sim-color);
+}
+
+.sim-valor {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sim-ayuda {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+/* Pista: lleno con el color de la actividad, gris hasta el tope, oscuro lo inalcanzable. */
+.sim-rango {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.sim-rango::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(
+    to right,
+    var(--sim-color) 0 var(--sim-lleno),
+    var(--borde) var(--sim-lleno) var(--sim-limite),
+    var(--fondo) var(--sim-limite) 100%
+  );
+}
+
+.sim-rango::-moz-range-track {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(
+    to right,
+    var(--sim-color) 0 var(--sim-lleno),
+    var(--borde) var(--sim-lleno) var(--sim-limite),
+    var(--fondo) var(--sim-limite) 100%
+  );
+}
+
+.sim-rango::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: var(--texto);
+  border: 4px solid var(--sim-color);
+}
+
+.sim-rango::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--texto);
+  border: 4px solid var(--sim-color);
+}
