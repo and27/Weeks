@@ -1,0 +1,19 @@
+.compartir {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+
+.compartir h2 {
+  justify-self: start;
+}
+
+.compartir-lienzo {
+  display: block;
+  width: 100%;
+  max-width: 432px;
+  height: auto;
+  aspect-ratio: 1080 / 1350;
+  border-radius: 8px;
+  border: 1px solid var(--borde);
+}
